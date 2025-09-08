@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Список товаров</title>
+</head>
+<body>
+  <h1>Список товаров</h1>
+
+  <form method="get" id="search-form">
+    <input type="text" name="q" id="search-input" value="{{ request.GET.q }}" placeholder="Поиск..." />
+    <button type="submit">Поиск</button>
+  </form>
+
+  <div id="products-container">
+    {% include "myapp/partials/_products.html" %}
+  </div>
+
+  <p><a href="{% url 'product_create' %}">Добавить товар</a></p>
+
+  <script>
+    let timeout = null;
+    const input = document.getElementById("search-input");
+    const container = document.getElementById("products-container");
+
+    input.addEventListener("keyup", function() {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => {
+            fetch(`/?q=${input.value}`, {
+                headers: {"X-Requested-With": "XMLHttpRequest"}
+            })
+            .then(res => res.text())
+            .then(html => {
+                container.innerHTML = html;
+            });
+        }, 300);
+    });
+  </script>
+</body>
+</html>

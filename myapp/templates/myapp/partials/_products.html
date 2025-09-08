@@ -1,0 +1,27 @@
+{% if products %}
+  <ul>
+    {% for product in products %}
+      <li>
+        <strong>{{ product.title }}</strong> — {{ product.price }}₽
+        <br>
+        {{ product.description|default:"(нет описания)" }}
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if is_paginated %}
+    <div>
+      {% if page_obj.has_previous %}
+        <a href="?q={{ request.GET.q }}&page={{ page_obj.previous_page_number }}">Назад</a>
+      {% endif %}
+
+      Стр. {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}
+
+      {% if page_obj.has_next %}
+        <a href="?q={{ request.GET.q }}&page={{ page_obj.next_page_number }}">Вперёд</a>
+      {% endif %}
+    </div>
+  {% endif %}
+{% else %}
+  <p>Ничего не найдено{% if request.GET.q %} по запросу "{{ request.GET.q }}"{% endif %}.</p>
+{% endif %}
